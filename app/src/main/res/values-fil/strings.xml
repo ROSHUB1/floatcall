@@ -1,0 +1,46 @@
+<resources>
+    <string name="app_name">FloatCall</string>
+    <string name="a11y_desc">Pinapayagan ang FloatCall na ilagay ang call app mo sa split-screen sa isang tap at itago ang bubble kapag bukas ang call app. Hindi nito binabasa ang laman ng screen mo.</string>
+
+    <string name="tagline_ready">Handa na. Magsimula ng tawag at lalabas ang bubble.</string>
+    <string name="tagline_setup">Mabilis na setup lang, tapos na.</string>
+
+    <string name="step1_title">Ipakita sa ibabaw ng ibang app</string>
+    <string name="step1_desc">Inilalagay ang call bubble sa ibabaw ng kahit anong app.</string>
+    <string name="step2_title">Tukuyin ang mga tawag</string>
+    <string name="step2_desc">Nalalaman kapag may tawag sa Messenger, WhatsApp at iba pa.</string>
+    <string name="step3_title">Split-screen at auto-hide (opsyonal)</string>
+    <string name="step3_desc">Pinapagana ang ◫ button para hatiin ang screen at itinatago ang bubble kapag bukas ang call app.</string>
+    <string name="step4_title">Panatilihing gising ang FloatCall</string>
+    <string name="step4_desc">Pinipigilan ang phone na patayin ang call detector sa background.</string>
+    <string name="enable">I-enable</string>
+
+    <string name="restricted_title">Kulay-abo ang mga switch?</string>
+    <string name="restricted_desc">Sa Android 13+, kailangan munang bigyan ng pahintulot ang mga app na galing sa APK file. Buksan ang App info, i-tap ang ⋮ (kanan-itaas), saka \"Allow restricted settings\".</string>
+    <string name="open_app_info">Buksan ang App info</string>
+
+    <string name="preview_show">I-preview ang bubble</string>
+    <string name="preview_hide">Itago ang preview</string>
+    <string name="preview_need_overlay">I-on muna ang \"Ipakita sa ibabaw ng ibang app\"</string>
+    <string name="preview_name">Halimbawang tumatawag</string>
+
+    <string name="how_title">Paano gumagana</string>
+    <string name="how_desc">• I-tap ang bubble para palakihin.\n• I-drag kahit saan. Kakapit ito sa gilid.\n• Ibabalik ka ng Open sa tawag.\n• Gumagana ang Mute, Speaker at Hang up nang hindi umaalis sa app mo.</string>
+
+    <string name="settings_title">Settings</string>
+    <string name="set_size">Laki ng bubble</string>
+    <string name="set_opacity">Opacity</string>
+    <string name="set_auto_hide">Itago ang bubble kapag bukas ang call app</string>
+    <string name="set_haptics">Mag-vibrate kapag tinap</string>
+    <string name="set_split_opens">Buksan ang call app pagkatapos ng split</string>
+    <string name="set_start_expanded">Magsimulang nakabukas</string>
+    <string name="reset_pos">I-reset ang posisyon ng bubble</string>
+
+    <string name="bubble_open">Buksan</string>
+    <string name="bubble_split">Split</string>
+    <string name="call_in_progress">May tawag</string>
+    <string name="act_mute">Mute</string>
+    <string name="act_speaker">Speaker</string>
+    <string name="act_hangup">Hang up</string>
+    <string name="toast_enable_split">I-on ang FloatCall sa Accessibility settings para magamit ang split-screen</string>
+</resources>

@@ -1,0 +1,46 @@
+<resources>
+    <string name="app_name">FloatCall</string>
+    <string name="a11y_desc">Lets FloatCall put your call app in split-screen with one tap and hide the bubble while your call app is open. It never reads what is on your screen.</string>
+
+    <string name="tagline_ready">Ready. Start a call and a bubble appears.</string>
+    <string name="tagline_setup">Quick setup and you are done.</string>
+
+    <string name="step1_title">Show over other apps</string>
+    <string name="step1_desc">Draws the call bubble on top of any app.</string>
+    <string name="step2_title">Detect calls</string>
+    <string name="step2_desc">Notices when a call starts in Messenger, WhatsApp and others.</string>
+    <string name="step3_title">Split-screen and auto-hide (optional)</string>
+    <string name="step3_desc">Lets the ◫ button split your screen and hides the bubble when your call app is open.</string>
+    <string name="step4_title">Keep FloatCall alive</string>
+    <string name="step4_desc">Stops your phone from killing the call detector in the background.</string>
+    <string name="enable">Enable</string>
+
+    <string name="restricted_title">Switches greyed out?</string>
+    <string name="restricted_desc">On Android 13+, apps installed from an APK file need permission first. Open App info, tap ⋮ (top right), then \"Allow restricted settings\".</string>
+    <string name="open_app_info">Open App info</string>
+
+    <string name="preview_show">Preview bubble</string>
+    <string name="preview_hide">Hide preview</string>
+    <string name="preview_need_overlay">Turn on \"Show over other apps\" first</string>
+    <string name="preview_name">Preview caller</string>
+
+    <string name="how_title">How it works</string>
+    <string name="how_desc">• Tap the bubble to expand it.\n• Drag it anywhere. It snaps to the edge.\n• Open takes you back to the call.\n• Mute, Speaker and Hang up work without leaving your app.</string>
+
+    <string name="settings_title">Settings</string>
+    <string name="set_size">Bubble size</string>
+    <string name="set_opacity">Opacity</string>
+    <string name="set_auto_hide">Hide bubble while the call app is open</string>
+    <string name="set_haptics">Vibrate on tap</string>
+    <string name="set_split_opens">Open call app after split</string>
+    <string name="set_start_expanded">Start expanded</string>
+    <string name="reset_pos">Reset bubble position</string>
+
+    <string name="bubble_open">Open</string>
+    <string name="bubble_split">Split</string>
+    <string name="call_in_progress">Call in progress</string>
+    <string name="act_mute">Mute</string>
+    <string name="act_speaker">Speaker</string>
+    <string name="act_hangup">Hang up</string>
+    <string name="toast_enable_split">Turn on FloatCall in Accessibility settings to use split-screen</string>
+</resources>

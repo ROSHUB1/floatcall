@@ -31,5 +31,8 @@ object Prefs {
     fun posY(c: Context) = sp(c).getInt("posY", -1)
     fun setPosY(c: Context, y: Int) { sp(c).edit().putInt("posY", y).apply() }
 
+    fun enabled(c: Context) = sp(c).getBoolean("enabled", true)
+    fun setEnabled(c: Context, v: Boolean) { sp(c).edit().putBoolean("enabled", v).apply() }
+
     fun resetPos(c: Context) { sp(c).edit().remove("sideRight").remove("posY").apply() }
 }

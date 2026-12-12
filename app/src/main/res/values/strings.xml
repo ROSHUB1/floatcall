@@ -43,4 +43,17 @@
     <string name="act_speaker">Speaker</string>
     <string name="act_hangup">Hang up</string>
     <string name="toast_enable_split">Turn on FloatCall in Accessibility settings to use split-screen</string>
+
+    <string name="hero_ready">Ready for your next call</string>
+    <string name="hero_setup">Setup needed</string>
+    <string name="hero_paused">Paused</string>
+    <string name="hero_progress">%1$d of %2$d permissions set</string>
+    <string name="cta_next">Next: %1$s</string>
+    <string name="tag_required">Required</string>
+    <string name="tag_optional">Optional</string>
+    <string name="active_title">FloatCall is on</string>
+    <string name="active_desc">Turn off to stop detecting calls. Your permissions stay as they are.</string>
+    <string name="safety_title">Your privacy and safety</string>
+    <string name="safety_body">• No internet permission. Android blocks FloatCall from sending anything online.\n• Call detection only looks at ongoing call notifications and saves none of them.\n• Split-screen access only checks which app is in front, never typing or screen content.\n• Everything stays on this phone. You can switch off or remove any permission at any time.</string>
+    <string name="safety_review">Review permissions in system settings</string>
 </resources>

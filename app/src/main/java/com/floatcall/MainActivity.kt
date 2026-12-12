@@ -24,6 +24,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -50,6 +51,10 @@ class MainActivity : ComponentActivity() {
 }
 
 private val Muted = Color(0xFF9FB0C8)
+private val Accent = Color(0xFF6C8CFF)
+private val Good = Color(0xFF3DDC97)
+private val Warn = Color(0xFFFFC857)
+private val Ink = Color(0xFF0B111B)
 
 @Composable
 fun App(tick: Int) {
@@ -63,25 +68,74 @@ fun App(tick: Int) {
     val battery = remember(tick) {
         (c.getSystemService(Context.POWER_SERVICE) as PowerManager).isIgnoringBatteryOptimizations(c.packageName)
     }
-    val ready = overlay && notif
+    var active by remember { mutableStateOf(Prefs.enabled(c)) }
     var previewOn by remember { mutableStateOf(Bubble.isPreview()) }
+    val ready = overlay && notif
+    val done = listOf(overlay, notif, access, battery).count { it }
 
     fun open(i: Intent) { try { c.startActivity(i) } catch (e: Exception) { } }
+    val overlayGo: () -> Unit = { open(Intent(Settings.ACTION_MANAGE_OVERLAY_PERMISSION, Uri.parse("package:${c.packageName}"))) }
+    val notifGo: () -> Unit = { open(Intent(Settings.ACTION_NOTIFICATION_LISTENER_SETTINGS)) }
+    val accessGo: () -> Unit = { open(Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS)) }
+    val batteryGo: () -> Unit = { open(Intent(Settings.ACTION_REQUEST_IGNORE_BATTERY_OPTIMIZATIONS, Uri.parse("package:${c.packageName}"))) }
+    val appInfo: () -> Unit = { open(Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.parse("package:${c.packageName}"))) }
 
-    MaterialTheme(colorScheme = darkColorScheme(primary = Color(0xFF6C8CFF), surface = Color(0xFF182234))) {
-        Surface(Modifier.fillMaxSize(), color = Color(0xFF0E1420)) {
+    val next: Pair<Int, () -> Unit>? = when {
+        !overlay -> R.string.step1_title to overlayGo
+        !notif -> R.string.step2_title to notifGo
+        !battery -> R.string.step4_title to batteryGo
+        !access -> R.string.step3_title to accessGo
+        else -> null
+    }
+    val heroColor = if (!ready) Warn else if (!active) Muted else Good
+    val heroTitle = if (!ready) R.string.hero_setup else if (!active) R.string.hero_paused else R.string.hero_ready
+
+    MaterialTheme(colorScheme = darkColorScheme(primary = Accent, surface = Color(0xFF141D2E))) {
+        Surface(Modifier.fillMaxSize(), color = Ink) {
             Column(
                 Modifier
                     .verticalScroll(rememberScrollState())
-                    .padding(horizontal = 22.dp)
-                    .padding(top = 56.dp, bottom = 32.dp),
+                    .padding(horizontal = 20.dp)
+                    .padding(top = 52.dp, bottom = 32.dp),
                 verticalArrangement = Arrangement.spacedBy(14.dp)
             ) {
-                Text("FloatCall", fontSize = 32.sp, fontWeight = FontWeight.Bold, color = Color.White)
-                Text(
-                    stringResource(if (ready) R.string.tagline_ready else R.string.tagline_setup),
-                    color = if (ready) Color(0xFF3DDC97) else Muted
-                )
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Box(Modifier.size(44.dp).background(Accent, CircleShape), contentAlignment = Alignment.Center) {
+                        Icon(painter = painterResource(R.drawable.ic_call), contentDescription = null, tint = Color.White, modifier = Modifier.size(24.dp))
+                    }
+                    Spacer(Modifier.width(12.dp))
+                    Text("FloatCall", fontSize = 28.sp, fontWeight = FontWeight.Bold, color = Color.White)
+                }
+
+                Card(colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface), shape = RoundedCornerShape(22.dp)) {
+                    Column(Modifier.padding(18.dp)) {
+                        Row(verticalAlignment = Alignment.CenterVertically) {
+                            Box(Modifier.size(48.dp).background(heroColor.copy(alpha = 0.18f), CircleShape), contentAlignment = Alignment.Center) {
+                                Icon(painter = painterResource(R.drawable.ic_shield), contentDescription = null, tint = heroColor, modifier = Modifier.size(26.dp))
+                            }
+                            Spacer(Modifier.width(14.dp))
+                            Column {
+                                Text(stringResource(heroTitle), color = Color.White, fontWeight = FontWeight.Bold, fontSize = 17.sp)
+                                Text(stringResource(R.string.hero_progress, done, 4), color = Muted, fontSize = 13.sp)
+                            }
+                        }
+                        Spacer(Modifier.height(14.dp))
+                        LinearProgressIndicator(
+                            progress = { done / 4f },
+                            modifier = Modifier.fillMaxWidth().height(6.dp),
+                            color = heroColor,
+                            trackColor = Color(0xFF26354D)
+                        )
+                    }
+                }
+
+                if (next != null) {
+                    Button(
+                        onClick = next.second,
+                        modifier = Modifier.fillMaxWidth().height(52.dp),
+                        shape = RoundedCornerShape(16.dp)
+                    ) { Text(stringResource(R.string.cta_next, stringResource(next.first)), fontWeight = FontWeight.SemiBold) }
+                }
 
                 if (Build.VERSION.SDK_INT >= 33 && !notif) {
                     Card(
@@ -89,29 +143,46 @@ fun App(tick: Int) {
                         shape = RoundedCornerShape(20.dp)
                     ) {
                         Column(Modifier.padding(16.dp)) {
-                            Text(stringResource(R.string.restricted_title), color = Color(0xFFFFC857), fontWeight = FontWeight.SemiBold)
+                            Text(stringResource(R.string.restricted_title), color = Warn, fontWeight = FontWeight.SemiBold)
                             Text(stringResource(R.string.restricted_desc), fontSize = 13.sp, color = Muted)
-                            TextButton(onClick = {
-                                open(Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.parse("package:${c.packageName}")))
-                            }) { Text(stringResource(R.string.open_app_info)) }
+                            TextButton(onClick = appInfo) { Text(stringResource(R.string.open_app_info)) }
                         }
                     }
                 }
 
-                Step(1, stringResource(R.string.step1_title), stringResource(R.string.step1_desc), overlay) {
-                    open(Intent(Settings.ACTION_MANAGE_OVERLAY_PERMISSION, Uri.parse("package:${c.packageName}")))
-                }
-                Step(2, stringResource(R.string.step2_title), stringResource(R.string.step2_desc), notif) {
-                    open(Intent(Settings.ACTION_NOTIFICATION_LISTENER_SETTINGS))
-                }
-                Step(3, stringResource(R.string.step3_title), stringResource(R.string.step3_desc), access) {
-                    open(Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS))
-                }
-                Step(4, stringResource(R.string.step4_title), stringResource(R.string.step4_desc), battery) {
-                    open(Intent(Settings.ACTION_REQUEST_IGNORE_BATTERY_OPTIMIZATIONS, Uri.parse("package:${c.packageName}")))
+                Step(R.drawable.ic_layers, stringResource(R.string.step1_title), stringResource(R.string.step1_desc), stringResource(R.string.tag_required), overlay, overlayGo)
+                Step(R.drawable.ic_bell, stringResource(R.string.step2_title), stringResource(R.string.step2_desc), stringResource(R.string.tag_required), notif, notifGo)
+                Step(R.drawable.ic_split, stringResource(R.string.step3_title), stringResource(R.string.step3_desc), stringResource(R.string.tag_optional), access, accessGo)
+                Step(R.drawable.ic_battery, stringResource(R.string.step4_title), stringResource(R.string.step4_desc), stringResource(R.string.tag_optional), battery, batteryGo)
+
+                Card(colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface), shape = RoundedCornerShape(20.dp)) {
+                    Row(Modifier.fillMaxWidth().padding(16.dp), verticalAlignment = Alignment.CenterVertically) {
+                        Column(Modifier.weight(1f)) {
+                            Text(stringResource(R.string.active_title), color = Color.White, fontWeight = FontWeight.SemiBold)
+                            Text(stringResource(R.string.active_desc), fontSize = 13.sp, color = Muted)
+                        }
+                        Switch(checked = active, onCheckedChange = {
+                            active = it
+                            Prefs.setEnabled(c, it)
+                            if (!it) { Bubble.hide(c); previewOn = false }
+                        })
+                    }
                 }
 
-                Button(
+                Card(colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface), shape = RoundedCornerShape(20.dp)) {
+                    Column(Modifier.padding(16.dp)) {
+                        Row(verticalAlignment = Alignment.CenterVertically) {
+                            Icon(painter = painterResource(R.drawable.ic_shield), contentDescription = null, tint = Good, modifier = Modifier.size(20.dp))
+                            Spacer(Modifier.width(8.dp))
+                            Text(stringResource(R.string.safety_title), color = Color.White, fontWeight = FontWeight.SemiBold)
+                        }
+                        Spacer(Modifier.height(8.dp))
+                        Text(stringResource(R.string.safety_body), fontSize = 13.sp, color = Muted, lineHeight = 20.sp)
+                        TextButton(onClick = appInfo) { Text(stringResource(R.string.safety_review)) }
+                    }
+                }
+
+                OutlinedButton(
                     onClick = {
                         if (previewOn) {
                             Bubble.hide(c); previewOn = false
@@ -121,7 +192,8 @@ fun App(tick: Int) {
                             Bubble.show(c, Bubble.previewInfo(c)); previewOn = true
                         }
                     },
-                    modifier = Modifier.fillMaxWidth()
+                    modifier = Modifier.fillMaxWidth().height(48.dp),
+                    shape = RoundedCornerShape(16.dp)
                 ) { Text(stringResource(if (previewOn) R.string.preview_hide else R.string.preview_show)) }
 
                 Card(
@@ -131,7 +203,7 @@ fun App(tick: Int) {
                     Column(Modifier.padding(16.dp)) {
                         Text(stringResource(R.string.how_title), color = Color.White, fontWeight = FontWeight.SemiBold)
                         Spacer(Modifier.height(6.dp))
-                        Text(stringResource(R.string.how_desc), fontSize = 13.sp, color = Muted)
+                        Text(stringResource(R.string.how_desc), fontSize = 13.sp, color = Muted, lineHeight = 20.sp)
                     }
                 }
 
@@ -192,16 +264,24 @@ fun SwitchRow(label: String, checked: Boolean, onChange: (Boolean) -> Unit) {
 }
 
 @Composable
-fun Step(n: Int, title: String, desc: String, done: Boolean, onClick: () -> Unit) {
+fun Step(icon: Int, title: String, desc: String, tag: String, done: Boolean, onClick: () -> Unit) {
     Card(colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface), shape = RoundedCornerShape(20.dp)) {
         Row(Modifier.padding(16.dp), verticalAlignment = Alignment.CenterVertically) {
             Box(
-                Modifier.size(36.dp).background(if (done) Color(0xFF3DDC97) else Color(0xFF2A3850), CircleShape),
+                Modifier.size(40.dp).background(if (done) Good else Color(0xFF26354D), CircleShape),
                 contentAlignment = Alignment.Center
-            ) { Text(if (done) "✓" else "$n", color = if (done) Color.Black else Color.White, fontWeight = FontWeight.Bold) }
+            ) {
+                Icon(
+                    painter = painterResource(if (done) R.drawable.ic_check else icon),
+                    contentDescription = null,
+                    tint = if (done) Ink else Color.White,
+                    modifier = Modifier.size(22.dp)
+                )
+            }
             Spacer(Modifier.width(14.dp))
             Column(Modifier.weight(1f)) {
                 Text(title, color = Color.White, fontWeight = FontWeight.SemiBold)
+                Text(tag, fontSize = 11.sp, color = if (done) Good else Accent, fontWeight = FontWeight.Medium)
                 Text(desc, fontSize = 13.sp, color = Muted)
             }
             if (!done) TextButton(onClick = onClick) { Text(stringResource(R.string.enable)) }

@@ -20,8 +20,10 @@ import android.view.MotionEvent
 import android.view.View
 import android.view.ViewConfiguration
 import android.view.WindowManager
+import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.TextView
+import androidx.core.content.ContextCompat
 import kotlin.math.abs
 
 data class Act(val title: String, val pi: PendingIntent?)
@@ -149,8 +151,11 @@ object Bubble {
             alpha = Prefs.alpha(ctx)
         }
 
-        val icon = TextView(ctx).apply {
-            text = "📞"; textSize = 20f * s; gravity = Gravity.CENTER
+        val icon = ImageView(ctx).apply {
+            setImageDrawable(tinted(ctx, R.drawable.ic_call, GREEN))
+            scaleType = ImageView.ScaleType.CENTER_INSIDE
+            val pad = px(ctx, 13f)
+            setPadding(pad, pad, pad, pad)
             layoutParams = LinearLayout.LayoutParams(px(ctx, 48f), px(ctx, 48f))
         }
         val timer = TextView(ctx).apply {
@@ -212,7 +217,10 @@ object Bubble {
         clampSnap(ctx, snap = true, animate = false, save = false)
     }
 
-    private fun btn(ctx: Context, label: String, tint: Int, onClick: () -> Unit): TextView {
+    private fun tinted(ctx: Context, res: Int, color: Int) =
+        ContextCompat.getDrawable(ctx, res)?.mutate()?.also { it.setTint(color) }
+
+    private fun btn(ctx: Context, label: String, tint: Int, icon: Int = 0, onClick: () -> Unit): TextView {
         val s = Prefs.scale(ctx)
         return TextView(ctx).apply {
             text = label; textSize = 12f * s; setTextColor(Color.WHITE); typeface = Typeface.DEFAULT_BOLD
@@ -222,6 +230,13 @@ object Bubble {
             layoutParams = LinearLayout.LayoutParams(
                 LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT
             ).apply { rightMargin = px(ctx, 6f) }
+            if (icon != 0) {
+                val d = tinted(ctx, icon, Color.WHITE)
+                val sz = px(ctx, 14f)
+                d?.setBounds(0, 0, sz, sz)
+                setCompoundDrawablesRelative(d, null, null, null)
+                compoundDrawablePadding = px(ctx, 6f)
+            }
             setOnClickListener { haptic(ctx, this); onClick() }
         }
     }
@@ -232,8 +247,8 @@ object Bubble {
         val a = row1 ?: return
         val b = row2 ?: return
         a.removeAllViews(); b.removeAllViews()
-        a.addView(btn(ctx, ctx.getString(R.string.bubble_open), NEUTRAL) { openCall(ctx) })
-        a.addView(btn(ctx, ctx.getString(R.string.bubble_split), ACCENT) { SplitService.toggle(ctx, i.pkg) })
+        a.addView(btn(ctx, ctx.getString(R.string.bubble_open), NEUTRAL, R.drawable.ic_call) { openCall(ctx) })
+        a.addView(btn(ctx, ctx.getString(R.string.bubble_split), ACCENT, R.drawable.ic_split) { SplitService.toggle(ctx, i.pkg) })
         val acts = i.acts.filter { it.title.isNotBlank() }.take(3)
         b.visibility = if (acts.isEmpty()) View.GONE else View.VISIBLE
         acts.forEach { act ->

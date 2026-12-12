@@ -43,4 +43,17 @@
     <string name="act_speaker">Speaker</string>
     <string name="act_hangup">Hang up</string>
     <string name="toast_enable_split">I-on ang FloatCall sa Accessibility settings para magamit ang split-screen</string>
+
+    <string name="hero_ready">Handa na para sa susunod mong tawag</string>
+    <string name="hero_setup">May kailangan pang i-setup</string>
+    <string name="hero_paused">Naka-pause</string>
+    <string name="hero_progress">%1$d sa %2$d na permiso ang naka-on</string>
+    <string name="cta_next">Susunod: %1$s</string>
+    <string name="tag_required">Kailangan</string>
+    <string name="tag_optional">Opsyonal</string>
+    <string name="active_title">Naka-on ang FloatCall</string>
+    <string name="active_desc">I-off para tumigil sa pag-detect ng mga tawag. Mananatili ang mga permiso mo.</string>
+    <string name="safety_title">Privacy at kaligtasan mo</string>
+    <string name="safety_body">• Walang internet permission. Hinaharangan ng Android ang FloatCall na magpadala ng kahit ano online.\n• Ang call detection ay tumitingin lang sa mga tuloy-tuloy na notification ng tawag at wala itong sine-save.\n• Ang split-screen access ay tumitingin lang kung aling app ang nasa harap, hindi sa pag-type o laman ng screen.\n• Lahat ay nasa phone mo lang. Pwede mong i-off o tanggalin ang kahit anong permiso anumang oras.</string>
+    <string name="safety_review">Tingnan ang mga permiso sa system settings</string>
 </resources>

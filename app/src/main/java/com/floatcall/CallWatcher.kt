@@ -30,6 +30,7 @@ class CallWatcher : NotificationListenerService() {
 
     private fun handle(sbn: StatusBarNotification) {
         if (sbn.packageName == packageName) return
+        if (!Prefs.enabled(applicationContext)) return
         if (!sbn.isOngoing) return
         val n = sbn.notification ?: return
         val acts = (n.actions ?: emptyArray()).map { Act(it.title?.toString().orEmpty(), it.actionIntent) }
